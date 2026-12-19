@@ -29,3 +29,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 - Always document plaintext unencrypted broadcast and ultrasonic hardware roll-off honestly.
 - One accent color: acoustic teal (`#0E7C7B` light, `#35B5AE` dark) on the warm paper/charcoal base.
 - Check both light and dark themes.
+
+## Git workflow rules
+
+- Always initialize git at the start of development and make **atomic Conventional Commits** per logical unit (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Never squash an entire project or multi-feature batch into a single commit.

@@ -87,7 +87,7 @@
     <string name="about_title">How ToneDrop works</string>
     <string name="about_body">ToneDrop encodes bytes into 16-FSK tones at 48 kHz with a linear chirp preamble, Reed-Solomon GF(2⁸) error correction, and CRC-16. On the receiving side, a streaming Radix-2 FFT detects the preamble via band-limited normalized cross-correlation, demodulates each symbol, and repairs corrupted bytes.</string>
     <string name="about_limits_title">Honest limitations</string>
-    <string name="about_limits_body">• Low bitrate (~19 B/s, max 200 bytes) — built for Wi-Fi JSON, API tokens, SSH keys, and OTPs.\n• Broadcasts are unencrypted plaintext. Anyone nearby with a mic can decode them.\n• Near-ultrasonic mode (17.25–19.36 kHz) may be attenuated on some phone speakers or mics.\n• Best range is 0.2–2 m in a quiet room with media volume around 70–85%.</string>
+    <string name="about_limits_body">• Low bitrate (~15 B/s payload, max 200 UTF-8 bytes; text/config only, no binary files or photos).\n• Why not photos? Real airtime at this speed: 200 B ≈ 12 s, 1 KB ≈ 1.1 min, 10 KB ≈ 11 min, 100 KB ≈ 1 h 50 min, 2 MB photo ≈ 37–39 hours.\n• Broadcasts are unencrypted plaintext. Anyone nearby with a mic can decode them.\n• Quiet mode (17.25–19.36 kHz) may be attenuated on some phone speakers or mics. Test Sound mode first.\n• Best range is 0.2–2 m in a quiet room with media volume around 70–85%.</string>
     <string name="about_privacy">No INTERNET permission, no Bluetooth, no analytics. Session history lives in memory only.</string>
 
     <string name="copied_to_clipboard">Copied to clipboard</string>

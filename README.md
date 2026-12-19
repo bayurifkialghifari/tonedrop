@@ -84,7 +84,16 @@ adb shell pm install -r -t /data/local/tmp/tonedrop.apk
 
 ## Honest limitations
 
-- **Small bitrate:** ~19 bytes/s raw wire rate (max 200 UTF-8 bytes per packet). Built for credentials, tokens, OTPs, and small config/key files—not photos or large binaries.
+- **Small bitrate:** ~15 bytes/s effective payload (~19 B/s raw wire rate, max **200 UTF-8 bytes** per packet; binary files like photos are not supported). Built for credentials, tokens, OTPs, and small config/key files—not photos or media:
+
+  | Size | Example | Estimated airtime |
+  | --- | --- | --- |
+  | `200 B` | Wi-Fi JSON / OTP / SSH key *(current limit)* | ~12 s |
+  | `1 KB` | Tiny icon / snippet | ~1 min 8 s |
+  | `10 KB` | Very small thumbnail | ~11 min |
+  | `100 KB` | Heavily compressed photo | ~1 h 50 min |
+  | `2 MB` | Typical phone camera photo | ~37–39 hours |
+
 - **No encryption:** Sound broadcasts are plaintext. Anyone within earshot with a microphone can decode them.
 - **Quiet mode hardware variance:** Some phone speakers and microphones attenuate sharply above 18 kHz. Use **Sound** mode if **Quiet** fails on a device pair.
 - **Environment:** Optimal distance is ~0.2–2 m in a quiet room with media volume around 70–85%.

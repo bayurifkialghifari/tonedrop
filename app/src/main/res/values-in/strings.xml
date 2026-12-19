@@ -87,7 +87,7 @@
     <string name="about_title">Cara kerja ToneDrop</string>
     <string name="about_body">ToneDrop mengubah byte menjadi nada 16-FSK pada 48 kHz dengan preamble chirp linear, koreksi galat Reed-Solomon GF(2⁸), dan CRC-16. Di sisi penerima, Radix-2 FFT mendeteksi preamble lewat korelasi silang ternormalisasi, mendemodulasi simbol, lalu memperbaiki byte yang rusak.</string>
     <string name="about_limits_title">Keterbatasan jujur</string>
-    <string name="about_limits_body">• Bitrate kecil (~19 B/s, maks 200 byte) — pas untuk JSON Wi-Fi, token API, SSH key, dan OTP.\n• Sinyal dipancarkan sebagai teks polos tanpa enkripsi. Siapa pun di dekatnya dengan mikrofon bisa membacanya.\n• Mode ultrasonik dekat (17,25–19,36 kHz) bisa melemah di beberapa speaker atau mic HP.\n• Jarak optimal 0,2–2 m di ruangan tenang dengan volume media sekitar 70–85%.</string>
+    <string name="about_limits_body">• Kecepatan kecil (~15 B/s efektif, maks 200 byte UTF-8; khusus teks/config, belum mendukung file biner atau foto).\n• Kenapa nggak bisa foto? Estimasi waktu asli: 200 B ≈ 12 dtk, 1 KB ≈ 1,1 mnt, 10 KB ≈ 11 mnt, 100 KB ≈ 1 jam 50 mnt, foto 2 MB ≈ 37–39 jam.\n• Sinyal dipancarkan sebagai teks polos tanpa enkripsi. Siapa pun di dekatnya dengan mikrofon bisa membacanya.\n• Mode Senyap (17,25–19,36 kHz) bisa melemah di beberapa speaker atau mic HP. Coba mode Bunyi dulu.\n• Jarak optimal 0,2–2 m di ruangan tenang dengan volume media sekitar 70–85%.</string>
     <string name="about_privacy">Tanpa izin INTERNET, tanpa Bluetooth, tanpa analitik. Riwayat hanya ada di memori.</string>
 
     <string name="copied_to_clipboard">Disalin ke clipboard</string>

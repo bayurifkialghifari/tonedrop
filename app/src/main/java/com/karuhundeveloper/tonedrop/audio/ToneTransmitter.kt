@@ -3,6 +3,7 @@ package com.karuhundeveloper.tonedrop.audio
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.util.Log
 import com.karuhundeveloper.tonedrop.dsp.MfskModulator
 import com.karuhundeveloper.tonedrop.dsp.ModemProfile
 import com.karuhundeveloper.tonedrop.dsp.PacketCodec
@@ -18,7 +19,10 @@ data class TxSummary(
 )
 
 /**
- * Plays a modulated 16-FSK PCM buffer using `AudioTrack.MODE_STATIC` for sample-accurate timing.
+ * Plays a modulated 16-FSK PCM buffer using `AudioTrack.MODE_STREAM`.
+ *
+ * `MODE_STATIC` fails on many MIUI/Qualcomm devices when the contiguous shared-memory
+ * buffer exceeds AudioFlinger's client heap limit for multi-second 48 kHz frames.
  */
 class ToneTransmitter {
 
@@ -38,11 +42,22 @@ class ToneTransmitter {
         try {
             val frame = PacketCodec.encode(payload, profile)
             val pcm = MfskModulator.modulateToPcm16(payload, profile)
-            val byteSize = pcm.size * 2
+
+            val minBufBytes = AudioTrack.getMinBufferSize(
+                ModemProfile.SAMPLE_RATE,
+                AudioFormat.CHANNEL_OUT_MONO,
+                AudioFormat.ENCODING_PCM_16BIT,
+            )
+            if (minBufBytes <= 0) {
+                return@withContext Result.failure(
+                    IllegalStateException("AudioTrack min buffer unavailable ($minBufBytes)"),
+                )
+            }
+            val streamBufBytes = maxOf(minBufBytes * 2, CHUNK_SAMPLES * 4)
 
             val attributes = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build()
             val format = AudioFormat.Builder()
                 .setSampleRate(ModemProfile.SAMPLE_RATE)
@@ -53,31 +68,44 @@ class ToneTransmitter {
             track = AudioTrack.Builder()
                 .setAudioAttributes(attributes)
                 .setAudioFormat(format)
-                .setBufferSizeInBytes(byteSize)
-                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(streamBufBytes)
+                .setTransferMode(AudioTrack.MODE_STREAM)
                 .build()
 
             if (track.state != AudioTrack.STATE_INITIALIZED) {
-                return@withContext Result.failure(IllegalStateException("AudioTrack init failed"))
-            }
-
-            val written = track.write(pcm, 0, pcm.size)
-            if (written < 0) {
-                return@withContext Result.failure(IllegalStateException("AudioTrack write failed: $written"))
+                return@withContext Result.failure(
+                    IllegalStateException("AudioTrack init failed (state=${track.state})"),
+                )
             }
 
             activeTrack = track
             track.play()
 
-            val totalFrames = pcm.size.toFloat().coerceAtLeast(1f)
-            val durationMs = (pcm.size * 1000L) / ModemProfile.SAMPLE_RATE
+            val totalSamples = pcm.size
+            val totalFloat = totalSamples.toFloat().coerceAtLeast(1f)
+            val durationMs = (totalSamples * 1000L) / ModemProfile.SAMPLE_RATE
 
-            while (!cancelled) {
+            var offset = 0
+            while (!cancelled && offset < totalSamples) {
+                val toWrite = minOf(CHUNK_SAMPLES, totalSamples - offset)
+                val written = track.write(pcm, offset, toWrite, AudioTrack.WRITE_BLOCKING)
+                if (written < 0) {
+                    return@withContext Result.failure(
+                        IllegalStateException("AudioTrack write failed ($written)"),
+                    )
+                }
+                offset += written
                 val head = track.playbackHeadPosition.coerceAtLeast(0)
-                val progress = (head / totalFrames).coerceIn(0f, 1f)
-                onProgress(progress)
-                if (head >= pcm.size) break
-                delay(40)
+                onProgress((head / totalFloat).coerceIn(0f, 1f))
+            }
+
+            // Wait for buffered tail samples to finish playing through the speaker.
+            val waitDeadlineMs = System.currentTimeMillis() + 2_000L
+            while (!cancelled && System.currentTimeMillis() < waitDeadlineMs) {
+                val head = track.playbackHeadPosition.coerceAtLeast(0)
+                onProgress((head / totalFloat).coerceIn(0f, 1f))
+                if (head >= totalSamples) break
+                delay(30)
             }
 
             if (cancelled) {
@@ -95,6 +123,7 @@ class ToneTransmitter {
         } catch (e: CancellationException) {
             Result.failure(e)
         } catch (t: Throwable) {
+            Log.e(TAG, "Transmit failed", t)
             Result.failure(t)
         } finally {
             activeTrack = null
@@ -114,5 +143,10 @@ class ToneTransmitter {
             activeTrack?.flush()
             activeTrack?.stop()
         }
+    }
+
+    companion object {
+        private const val TAG = "ToneTransmitter"
+        private const val CHUNK_SAMPLES = 4_096
     }
 }

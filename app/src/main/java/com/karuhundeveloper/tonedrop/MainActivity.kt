@@ -180,7 +180,13 @@ class MainActivity : ComponentActivity() {
                 ModemState.event(getString(R.string.tx_sent_message, summary.payloadBytes))
             }.onFailure { err ->
                 if (err !is CancellationException) {
-                    ModemState.error(getString(R.string.error_tx_failed))
+                    val detail = err.message?.takeIf { it.isNotBlank() }
+                    val msg = if (detail != null) {
+                        "${getString(R.string.error_tx_failed)} ($detail)"
+                    } else {
+                        getString(R.string.error_tx_failed)
+                    }
+                    ModemState.error(msg)
                 }
             }
         }

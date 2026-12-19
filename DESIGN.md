@@ -18,7 +18,7 @@ app/src/main/java/com/karuhundeveloper/tonedrop/
 │   ├── MfskModulator.kt     Chirp preamble + 16-FSK + raised-cosine shaping
 │   └── MfskDemodulator.kt   Streaming band-limited FFT NCC + symbol decoder
 ├── audio/
-│   ├── ToneTransmitter.kt   48 kHz AudioTrack MODE_STATIC playback
+│   ├── ToneTransmitter.kt   48 kHz AudioTrack MODE_STREAM playback
 │   ├── ToneReceiver.kt      48 kHz AudioRecord (UNPROCESSED -> VOICE_RECOGNITION)
 │   └── LoopbackTester.kt    In-memory TX -> noise/burst -> RX verification
 ├── core/

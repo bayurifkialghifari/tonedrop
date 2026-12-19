@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1 — 2026-12-19
+
+- Switch `ToneTransmitter` from `AudioTrack.MODE_STATIC` to `AudioTrack.MODE_STREAM` to fix `"Could not play audio signal"` failures on MIUI/Qualcomm devices with multi-second 48 kHz frames.
+- Include the underlying `AudioTrack` error detail in the transmit failure snackbar.
+- Document atomic Conventional Commits workflow in `AGENTS.md`.
+
 ## v0.1.0 — 2026-12-19
 
 Initial open-source release of **ToneDrop**.

@@ -9,8 +9,8 @@ plugins {
 
 // CI passes the tag-derived version as -PappVersionName/-PappVersionCode. Local
 // builds fall back to the defaults below.
-val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.0"
-val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "100").toInt()
+val appVersionName = (findProperty("appVersionName") as String?) ?: "0.1.1"
+val appVersionCode = ((findProperty("appVersionCode") as String?) ?: "101").toInt()
 
 // CI passes signing values as environment variables. Local builds can use the
 // gitignored keystore.properties file.

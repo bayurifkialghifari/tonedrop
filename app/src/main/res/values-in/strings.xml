@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToneDrop</string>
+    <string name="brand_tagline">KIRIM &amp; TERIMA LEWAT SUARA</string>
+
+    <string name="toggle_label_rx">TERIMA (MIC)</string>
+    <string name="toggle_label_tx">MENGIRIM (SPEAKER)</string>
+
+    <string name="status_ready">Mic mati</string>
+    <string name="status_listening">Mendengarkan suara…</string>
+    <string name="status_signal_detected">Menerima data…</string>
+    <string name="status_transmitting">Mengirim suara…</string>
+
+    <string name="desc_ready">Nyalakan mic untuk menerima, atau ketuk Kirim untuk teks atau file kecil.</string>
+    <string name="desc_listening_audible">Menunggu bunyi bip data (1,9–4,0 kHz).</string>
+    <string name="desc_listening_ultrasonic">Menunggu nada tinggi nyaris senyap (17,25–19,36 kHz).</string>
+    <string name="desc_signal_detected">Membaca nada dan memeriksa error…</string>
+    <string name="desc_transmitting">Memutar suara data lewat speaker…</string>
+
+    <string name="profile_audible">Bunyi</string>
+    <string name="profile_ultrasonic">Senyap</string>
+
+    <string name="card_label_session">Paket sesi ini</string>
+    <string name="card_label_last_rx">Terakhir diterima</string>
+    <string name="card_label_last_tx">Terakhir dikirim</string>
+    <string name="card_label_last_loop">Uji loopback</string>
+    <string name="card_hint_offline">Ketuk untuk log · Offline · Maks 200 B</string>
+    <string name="card_meta_packet">%1$d B · RS %2$d diperbaiki%3$s</string>
+
+    <string name="action_send">Kirim</string>
+    <string name="action_transmit">Pancarkan</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_copy_payload">Salin data</string>
+
+    <string name="github">GitHub</string>
+    <string name="help">Info</string>
+    <string name="menu">Menu</string>
+    <string name="back">Kembali</string>
+    <string name="cancel">Batal</string>
+
+    <string name="send_title">Kirim lewat suara</string>
+    <string name="send_desc">Ketik teks atau pilih file kecil (maks 200 byte) seperti JSON Wi-Fi, token, OTP, atau SSH key.</string>
+    <string name="send_hint">{"ssid":"Rumah","pass":"rahasia"}</string>
+    <string name="send_bytes_limit">Maks %1$d byte UTF-8</string>
+    <string name="send_estimate">%1$d B frame · ~%2$s · RS(16)</string>
+    <string name="send_too_long">Terlalu panjang (%1$d / %2$d B)</string>
+    <string name="preset_wifi">Wi-Fi</string>
+    <string name="preset_token">Token</string>
+    <string name="preset_otp">OTP</string>
+    <string name="action_pick_file">Pilih file</string>
+    <string name="send_file_too_large">Ukuran file %1$d B — maks %2$d B untuk transfer suara (~19 B/s).</string>
+    <string name="send_file_binary">File biner tidak didukung. Pilih file teks, JSON, atau key kecil.</string>
+    <string name="send_file_read_error">Gagal membaca file yang dipilih.</string>
+
+    <string name="history_title">Riwayat &amp; log DSP</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_received">Diterima</string>
+    <string name="filter_sent">Dikirim</string>
+    <string name="history_empty_title">Belum ada paket</string>
+    <string name="history_empty_desc">Paket yang diterima, dikirim, dan hasil loopback akan muncul di sini lengkap dengan statistik DSP.</string>
+    <string name="history_clear">Hapus log</string>
+    <string name="history_clear_title">Hapus log sesi?</string>
+    <string name="history_clear_message">Semua entri di memori akan dihapus.</string>
+    <string name="history_clear_confirm">Hapus</string>
+    <string name="history_footer">Hanya disimpan di memori. Terhapus saat ToneDrop ditutup.</string>
+
+    <string name="inspector_title">Inspektor DSP</string>
+    <string name="inspector_profile">Pita frekuensi</string>
+    <string name="inspector_frame">Frame</string>
+    <string name="inspector_airtime">Durasi</string>
+    <string name="inspector_header_rs">Header RS(7,3)</string>
+    <string name="inspector_body_rs">Body RS(16)</string>
+    <string name="inspector_crc">CRC-16</string>
+    <string name="inspector_snr">SNR rata-rata</string>
+    <string name="inspector_preamble">Preamble NCC</string>
+
+    <string name="menu_history">Riwayat</string>
+    <string name="menu_history_sub">Kirim, terima &amp; statistik DSP</string>
+    <string name="menu_loopback">Tes pakai 1 HP</string>
+    <string name="menu_loopback_sub">Simulasi noise &amp; perbaikan error</string>
+    <string name="loopback_running">Menjalankan loopback…</string>
+    <string name="loopback_ok">Loopback sukses · RS memperbaiki %1$d byte</string>
+    <string name="loopback_failed">Loopback gagal decode</string>
+    <string name="menu_about">Cara kerja</string>
+    <string name="menu_github">Lihat kode di GitHub</string>
+
+    <string name="about_title">Cara kerja ToneDrop</string>
+    <string name="about_body">ToneDrop mengubah byte menjadi nada 16-FSK pada 48 kHz dengan preamble chirp linear, koreksi galat Reed-Solomon GF(2⁸), dan CRC-16. Di sisi penerima, Radix-2 FFT mendeteksi preamble lewat korelasi silang ternormalisasi, mendemodulasi simbol, lalu memperbaiki byte yang rusak.</string>
+    <string name="about_limits_title">Keterbatasan jujur</string>
+    <string name="about_limits_body">• Bitrate kecil (~19 B/s, maks 200 byte) — pas untuk JSON Wi-Fi, token API, SSH key, dan OTP.\n• Sinyal dipancarkan sebagai teks polos tanpa enkripsi. Siapa pun di dekatnya dengan mikrofon bisa membacanya.\n• Mode ultrasonik dekat (17,25–19,36 kHz) bisa melemah di beberapa speaker atau mic HP.\n• Jarak optimal 0,2–2 m di ruangan tenang dengan volume media sekitar 70–85%.</string>
+    <string name="about_privacy">Tanpa izin INTERNET, tanpa Bluetooth, tanpa analitik. Riwayat hanya ada di memori.</string>
+
+    <string name="copied_to_clipboard">Disalin ke clipboard</string>
+    <string name="rx_received_message">Menerima %1$d byte</string>
+    <string name="tx_sent_message">Memancarkan %1$d byte</string>
+    <string name="error_mic_permission">Izin mikrofon diperlukan untuk menerima suara.</string>
+    <string name="error_tx_failed">Gagal memutar sinyal audio.</string>
+</resources>

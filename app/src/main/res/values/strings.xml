@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToneDrop</string>
+    <string name="brand_tagline">SEND &amp; RECEIVE VIA SOUND</string>
+
+    <string name="toggle_label_rx">RECEIVE (MIC)</string>
+    <string name="toggle_label_tx">SENDING (SPEAKER)</string>
+
+    <string name="status_ready">Mic off</string>
+    <string name="status_listening">Listening for sound…</string>
+    <string name="status_signal_detected">Receiving data…</string>
+    <string name="status_transmitting">Sending sound…</string>
+
+    <string name="desc_ready">Turn on the mic to receive, or tap Send to share text or a small file.</string>
+    <string name="desc_listening_audible">Listening for beep tones (1.9–4.0 kHz).</string>
+    <string name="desc_listening_ultrasonic">Listening for near-silent high tones (17.25–19.36 kHz).</string>
+    <string name="desc_signal_detected">Decoding tones and checking for errors…</string>
+    <string name="desc_transmitting">Playing encoded sound through your speaker…</string>
+
+    <string name="profile_audible">Sound</string>
+    <string name="profile_ultrasonic">Quiet</string>
+
+    <string name="card_label_session">Session packets</string>
+    <string name="card_label_last_rx">Last received</string>
+    <string name="card_label_last_tx">Last sent</string>
+    <string name="card_label_last_loop">Loopback check</string>
+    <string name="card_hint_offline">Tap for log · Offline · Max 200 B</string>
+    <string name="card_meta_packet">%1$d B · RS %2$d fixed%3$s</string>
+
+    <string name="action_send">Send</string>
+    <string name="action_transmit">Transmit</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_copy_payload">Copy payload</string>
+
+    <string name="github">GitHub</string>
+    <string name="help">Help</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="send_title">Send via sound</string>
+    <string name="send_desc">Type text or pick a small file (max 200 bytes) like Wi-Fi JSON, token, OTP, or SSH key.</string>
+    <string name="send_hint">{"ssid":"Home","pass":"secret"}</string>
+    <string name="send_bytes_limit">Max %1$d UTF-8 bytes</string>
+    <string name="send_estimate">%1$d B wire · ~%2$s · RS(16)</string>
+    <string name="send_too_long">Too long (%1$d / %2$d B)</string>
+    <string name="preset_wifi">Wi-Fi</string>
+    <string name="preset_token">Token</string>
+    <string name="preset_otp">OTP</string>
+    <string name="action_pick_file">Pick file</string>
+    <string name="send_file_too_large">File is %1$d B — max %2$d B for acoustic transfer (~19 B/s).</string>
+    <string name="send_file_binary">Binary files are not supported. Pick a small text, JSON, or key file.</string>
+    <string name="send_file_read_error">Could not read selected file.</string>
+
+    <string name="history_title">History &amp; DSP log</string>
+    <string name="filter_all">All</string>
+    <string name="filter_received">Received</string>
+    <string name="filter_sent">Sent</string>
+    <string name="history_empty_title">Nothing here yet</string>
+    <string name="history_empty_desc">Received, sent, and loopback packets will appear here with real DSP stats.</string>
+    <string name="history_clear">Clear log</string>
+    <string name="history_clear_title">Clear session log?</string>
+    <string name="history_clear_message">This removes every entry stored in memory.</string>
+    <string name="history_clear_confirm">Clear</string>
+    <string name="history_footer">Stays in memory only. Cleared when ToneDrop closes.</string>
+
+    <string name="inspector_title">DSP Inspector</string>
+    <string name="inspector_profile">Band</string>
+    <string name="inspector_frame">Frame</string>
+    <string name="inspector_airtime">Airtime</string>
+    <string name="inspector_header_rs">Header RS(7,3)</string>
+    <string name="inspector_body_rs">Body RS(16)</string>
+    <string name="inspector_crc">CRC-16</string>
+    <string name="inspector_snr">Mean SNR</string>
+    <string name="inspector_preamble">Preamble NCC</string>
+
+    <string name="menu_history">History</string>
+    <string name="menu_history_sub">Sent, received &amp; DSP stats</string>
+    <string name="menu_loopback">Test on 1 phone</string>
+    <string name="menu_loopback_sub">Simulates noise &amp; error correction</string>
+    <string name="loopback_running">Running loopback…</string>
+    <string name="loopback_ok">Loopback verified · RS fixed %1$d bytes</string>
+    <string name="loopback_failed">Loopback decode failed</string>
+    <string name="menu_about">How it works</string>
+    <string name="menu_github">View source on GitHub</string>
+
+    <string name="about_title">How ToneDrop works</string>
+    <string name="about_body">ToneDrop encodes bytes into 16-FSK tones at 48 kHz with a linear chirp preamble, Reed-Solomon GF(2⁸) error correction, and CRC-16. On the receiving side, a streaming Radix-2 FFT detects the preamble via band-limited normalized cross-correlation, demodulates each symbol, and repairs corrupted bytes.</string>
+    <string name="about_limits_title">Honest limitations</string>
+    <string name="about_limits_body">• Low bitrate (~19 B/s, max 200 bytes) — built for Wi-Fi JSON, API tokens, SSH keys, and OTPs.\n• Broadcasts are unencrypted plaintext. Anyone nearby with a mic can decode them.\n• Near-ultrasonic mode (17.25–19.36 kHz) may be attenuated on some phone speakers or mics.\n• Best range is 0.2–2 m in a quiet room with media volume around 70–85%.</string>
+    <string name="about_privacy">No INTERNET permission, no Bluetooth, no analytics. Session history lives in memory only.</string>
+
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="rx_received_message">Received %1$d bytes</string>
+    <string name="tx_sent_message">Transmitted %1$d bytes</string>
+    <string name="error_mic_permission">Microphone permission is required to receive sound.</string>
+    <string name="error_tx_failed">Could not play audio signal.</string>
+</resources>
